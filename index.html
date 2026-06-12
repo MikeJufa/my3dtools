@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My3DTools — 室內設計工具</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/toolbar.css" />
+  <link rel="stylesheet" href="/src/styles/panels.css" />
+  <link rel="stylesheet" href="/src/styles/overlays.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="top-bar"></div>
+    <div id="workspace">
+      <div id="toolbar"></div>
+      <div id="canvas-container">
+        <canvas id="main-canvas"></canvas>
+        <svg id="measure-overlay" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div id="right-panel">
+        <div id="panel-tabs"></div>
+        <div id="panel-furniture" class="panel-page"></div>
+        <div id="panel-materials" class="panel-page hidden"></div>
+        <div id="panel-properties" class="panel-page hidden"></div>
+      </div>
+    </div>
+    <div id="status-bar"></div>
+  </div>
+  <div id="modal-overlay" class="hidden">
+    <div id="modal-box">
+      <div id="modal-content"></div>
+      <button id="modal-close">✕</button>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* ── View Ball ── */
+#view-ball {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: grab;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06);
+  background: radial-gradient(circle at 38% 32%, rgba(255,255,255,0.55), rgba(200,220,255,0.18));
+  backdrop-filter: blur(4px);
+  transition: box-shadow 0.15s;
+  user-select: none;
+}
+
+#view-ball:hover {
+  box-shadow: 0 6px 28px rgba(0,122,255,0.22), 0 0 0 2px rgba(0,122,255,0.3);
+}
+
+#view-ball:active { cursor: grabbing; }
+
+#view-ball canvas {
+  display: block;
+  width: 130px !important;
+  height: 130px !important;
+}
+
+/* SVG Measure Labels */
+.measure-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  fill: #4f8ef7;
+  paint-order: stroke;
+  stroke: rgba(240,240,246,0.9);
+  stroke-width: 3px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.measure-line {
+  stroke: #4f8ef7;
+  stroke-width: 1px;
+  stroke-dasharray: 4 3;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* AI Prompt Modal */
+.ai-prompt-modal h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.ai-prompt-modal p.subtext {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.prompt-box {
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  font-size: 11.5px;
+  color: var(--text-primary);
+  line-height: 1.6;
+  word-break: break-word;
+  margin-bottom: 14px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  color: #fff;
+  padding: 7px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-primary:hover { background: var(--accent-hover); }
+
+.btn-secondary {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  padding: 7px 16px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-secondary:hover { background: var(--bg-hover); }

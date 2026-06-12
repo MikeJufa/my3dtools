@@ -1,0 +1,103 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-dark: #f2f2f7;
+  --bg-panel: #ffffff;
+  --bg-surface: #f2f2f7;
+  --bg-hover: #e5e5ea;
+  --accent: #007aff;
+  --accent-hover: #0055d4;
+  --accent-dim: rgba(0,122,255,0.10);
+  --text-primary: #1c1c1e;
+  --text-secondary: #6c6c70;
+  --border: #d1d1d6;
+  --canvas-bg: #e8e8f0;
+  --handle: #007aff;
+  --radius: 6px;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  display: grid;
+  grid-template-rows: 48px 1fr 28px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#workspace {
+  display: grid;
+  grid-template-columns: 52px 1fr 280px;
+  overflow: hidden;
+}
+
+#canvas-container {
+  position: relative;
+  overflow: hidden;
+  background: var(--canvas-bg);
+}
+
+#main-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#measure-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Modal */
+#modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+#modal-overlay.hidden { display: none; }
+
+#modal-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  max-width: 540px;
+  width: 90vw;
+  position: relative;
+}
+
+#modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#modal-close:hover { color: var(--text-primary); }
+
+.hidden { display: none !important; }
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
+}
